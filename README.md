@@ -95,6 +95,42 @@ English:
 priority 高的在前
 priority 相同按 deadline 早的在前
 
+## 运行测试
+
+推荐在项目根目录下、使用项目虚拟环境运行测试。常用命令：
+
+1. 创建并激活虚拟环境（如果尚未创建）：
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+```
+
+2. 安装依赖：
+
+```bash
+pip install -r requirements.txt
+```
+
+3. 运行测试：
+
+```bash
+pytest -q
+```
+
+如果你在激活虚拟环境后遇到 `ModuleNotFoundError: No module named 'scheduler'`，可以临时把项目根加入 `PYTHONPATH`：
+
+```bash
+PYTHONPATH=. .venv/bin/python -m pytest -q
+```
+或者直接指定解释器运行（我在某些环境使用）：
+
+```bash
+/usr/local/python/3.12.1/bin/python -m pytest -q
+```
+
+这两种做法都能让 Python 在运行测试时找到本仓库中的 `scheduler` 包。
+
 ## Question 2 - React
 
 A frontend engineer wrote this component to let users configure AI job priorities:
